@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>pl.lewywitoo.shindenanilistsync</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MPL-2.0</project_license>
+  <name>ShindenAniListSync</name>
+  <summary>Import, dopasowanie i eksport list anime do AniList i MAL</summary>
+  <description>
+    <p>Niezależny dodatek do ShindenToAnilist. Wczytuje eksport XML, scala duplikaty, wyszukuje dopasowania w AniList, pozwala eksportować listy do XML/JSON oraz importować je bezpośrednio na konto AniList.</p>
+  </description>
+  <launchable type="desktop-id">pl.lewywitoo.shindenanilistsync.desktop</launchable>
+  <url type="homepage">https://github.com/lewywitoo-ux/ShindenAniListSync</url>
+  <content_rating type="oars-1.1"/>
+</component>

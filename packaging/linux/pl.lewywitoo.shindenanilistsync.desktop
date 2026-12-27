@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=ShindenAniListSync
+Comment=Import, czyszczenie i eksport list anime Shinden/MAL/AniList
+Exec=shinden-anilist-sync
+Icon=pl.lewywitoo.shindenanilistsync
+Terminal=false
+Type=Application
+Categories=Utility;
+StartupWMClass=ShindenAniListSync

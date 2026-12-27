@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+*.flatpak
+flatpak-build/
+flatpak-repo/
+packaging/flatpak/wheels/
+packaging/flatpak/stage/
+release-assets/
+app_icon.icns
