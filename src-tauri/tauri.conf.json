@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ShindenAniListSync",
+  "version": "3.0.0",
+  "identifier": "pl.lewywitoo.shindenanilistsync",
+  "build": {
+    "frontendDist": "../frontend"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "ShindenAniListSync",
+        "width": 1280,
+        "height": 860,
+        "minWidth": 960,
+        "minHeight": 680,
+        "center": true,
+        "backgroundColor": "#10101a",
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' customprotocol: asset:; img-src 'self' asset: http://asset.localhost https://s4.anilist.co https://*.anilist.co data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost https://graphql.anilist.co"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "app", "dmg"],
+    "publisher": "lewywitoo",
+    "copyright": "Copyright © 2026 lewywitoo",
+    "category": "Utility",
+    "shortDescription": "Import, dopasowanie i eksport list anime do AniList i MAL",
+    "longDescription": "Niezależny dodatek do ShindenToAnilist zbudowany w Rust (Tauri v2). Wczytuje eksport XML, scala duplikaty, wyszukuje dopasowania w AniList, eksportuje pliki XML/JSON i importuje listę na konto AniList.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "linux": {
+      "deb": {
+        "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0"]
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    }
+  }
+}

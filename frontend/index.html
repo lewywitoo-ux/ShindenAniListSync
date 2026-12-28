@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ShindenAniListSync</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="error-screen.css" />
+</head>
+<body>
+<div class="app">
+  <!-- TOP HEADER BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-row">
+        <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#231d32" />
+          <polygon points="16,4.5 26.5,11.5 16,16.5 5.5,11.5" fill="#cba6f7" />
+          <polygon points="5.5,12.8 15.2,17.6 15.2,27.5 5.5,20.8" fill="#89dce8" />
+          <polygon points="26.5,12.8 16.8,17.6 16.8,27.5 26.5,20.8" fill="#ea7da7" />
+        </svg>
+        <span class="brand-title">ShindenAniListSync</span>
+      </div>
+      <button id="statusBadge" class="brand-status" type="button" title="Przejdź do ustawień połączenia">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <circle cx="10" cy="10" r="8.5" />
+          <path d="M6.4 10.3l2.3 2.3 4.9-5" fill="none" stroke="#141816" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span id="statusText">Gotowy · eksport publiczny działa</span>
+      </button>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="import" role="tab">Import XML</button>
+      <button class="tab" data-tab="export" role="tab">Eksport listy</button>
+      <button class="tab" data-tab="auth" role="tab">Połączenie</button>
+    </nav>
+
+    <div class="search-group">
+      <input id="topInput" class="top-input" type="text" placeholder="Wybierz lub upuść plik XML z ShindenToAniList" autocomplete="off" />
+      <button id="topBtn" class="top-btn" type="button">Wybierz</button>
+    </div>
+  </header>
+
+  <!-- MAIN CANVAS -->
+  <main class="stage-wrap">
+    <section id="stage" class="stage">
+      <!-- 1:1 TRACED LOW-POLY CRYSTAL SHARDS WITH LEFT->RIGHT WAVE LAYERS -->
+      <div id="crystalLayers" class="crystal-layers" aria-hidden="true"></div>
+
+      <!-- Live drifting subtle micro-triangles -->
+      <canvas id="particlesCanvas" class="particles"></canvas>
+
+      <!-- Main views -->
+      <div class="view-layer">
+        <!-- TAB 1: IMPORT XML -->
+        <div id="page-import" class="page active">
+          <div id="importIdle" class="hero" title="Kliknij, aby wybrać plik XML">
+            <h1>Wczytaj plik XML, aby<br />rozpocząć import do AniList</h1>
+            <p>Upuść plik z ShindenToAniList w dowolnym miejscu okna albo wybierz go powyżej.</p>
+            <div class="hero-actions">
+              <button id="pickXmlChip" class="hero-chip" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 16V4m0 0l-4 4m4-4l4 4" /><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+                </svg>
+                Wybierz plik .xml
+              </button>
+            </div>
+          </div>
+
+          <div id="importPreview" class="ws-shell hidden"></div>
+
+          <div id="importDone" class="glass-card hidden">
+            <div class="card-head">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" /><polyline points="8.5 12.5 11 15 15.8 9.5" />
+                </svg>
+              </div>
+              <div class="card-head-text">
+                <div class="card-title">Import zakończony</div>
+                <div id="importDoneSub" class="card-sub">Lista została zaktualizowana na AniList</div>
+              </div>
+              <span id="importDoneTime" class="pill-badge ok">0s</span>
+            </div>
+            <div class="card-actions">
+              <button id="goExportAfterImport" class="btn btn-primary" type="button">Eksportuj listę z AniList</button>
+              <button id="newImportBtn" class="btn btn-ghost" type="button">Wczytaj inny XML</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: EKSPORT LISTY (XML LUB PROFIL) -->
+        <div id="page-export" class="page">
+          <div id="exportIdle" class="hero">
+            <h1>Wczytaj plik XML lub profil,<br />aby wyeksportować listę</h1>
+            <p>Daj plik XML z ShindenToAniList albo wpisz nick AniList powyżej — aplikacja odczyta wszystkie anime i zapisze gotowy plik bez logowania.</p>
+            <div class="hero-actions">
+              <button id="exportPickXmlChip" class="hero-chip" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                Wybierz plik .xml
+              </button>
+              <button id="quickExportChip" class="hero-chip hidden" type="button"></button>
+            </div>
+          </div>
+
+          <div id="exportPreview" class="ws-shell hidden"></div>
+        </div>
+
+        <!-- TAB 3: POŁĄCZENIE -->
+        <div id="page-auth" class="page">
+          <div class="glass-card">
+            <div class="card-head">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="2.5" />
+                  <path d="M8 11V7a4 4 0 018 0v4" />
+                </svg>
+              </div>
+              <div class="card-head-text">
+                <div class="card-title">Połączenie z AniList</div>
+                <div class="card-sub">Potrzebne tylko do wgrywania listy na konto i prywatnego eksportu</div>
+              </div>
+              <span id="authStatePill" class="pill-badge">Niezalogowano</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="clientInput">Client ID aplikacji AniList</label>
+              <div class="field-row">
+                <input id="clientInput" class="field-input" type="text" placeholder="np. 12345" autocomplete="off" />
+                <button id="openAuthBtn" class="btn btn-primary" type="button">Otwórz logowanie</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="redirectInput">Redirect URL (wklej w ustawieniach aplikacji AniList)</label>
+              <div class="field-row">
+                <input id="redirectInput" class="field-input mono" type="text" readonly />
+                <button id="copyRedirectBtn" class="btn btn-ghost" type="button">Kopiuj</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field-group">
+              <label class="field-label" for="tokenInput">Token dostępu (zapisywany wyłącznie lokalnie na tym komputerze)</label>
+              <div class="field-row">
+                <input id="tokenInput" class="field-input" type="password" placeholder="Wklej access_token ze strony po zalogowaniu" autocomplete="off" />
+                <button id="toggleTokenBtn" class="btn btn-ghost" type="button" title="Pokaż lub ukryj">Pokaż</button>
+                <button id="saveTokenBtn" class="btn btn-primary" type="button">Zapisz i sprawdź</button>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px;">
+              <button id="openDevBtn" class="link-btn" type="button">Utwórz aplikację w AniList → Settings → Developer</button>
+              <button id="logoutBtn" class="btn btn-ghost hidden" style="padding:7px 14px; font-size:12px;" type="button">Wyloguj</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLURRED BACKDROP + PROGRESS MODAL (1:1 v1_card_14_5.png) -->
+      <div id="stageBlur" class="stage-blur"></div>
+      <div id="progressWrap" class="progress-wrap">
+        <div class="glass-card">
+          <div class="card-head">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 16a4 4 0 01-.88-7.9A5.5 5.5 0 0116.9 6.5a4.5 4.5 0 011.1 8.85" />
+                <path d="M12 12v8m0 0l-3-3m3 3l3-3" />
+              </svg>
+            </div>
+            <div class="card-head-text">
+              <div id="progTitle" class="card-title">Pobieranie listy</div>
+              <div id="progSub" class="card-sub">Łączenie z AniList</div>
+            </div>
+            <button id="cancelJobBtn" class="btn btn-cancel" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9" /><line x1="9" y1="9" x2="15" y2="15" /><line x1="15" y1="9" x2="9" y2="15" />
+              </svg>
+              Anuluj
+            </button>
+          </div>
+
+          <div class="prog-track">
+            <div id="progFill" class="prog-fill indeterminate"></div>
+          </div>
+          <div class="prog-meta">
+            <span id="progCount">Przygotowanie...</span>
+            <span id="progElapsed">0s</span>
+          </div>
+
+          <div class="prog-body">
+            <div id="progPill" class="prog-pill">Wczytywanie danych</div>
+            <div id="progRecent" class="prog-recent"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRAG & DROP OVERLAY -->
+      <div class="drop-ring">Upuść plik XML, aby go wczytać</div>
+
+      <!-- PORADNIK MODAL (ShindenToAnilist WorkflowHelp 1:1) -->
+      <div id="helpModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+        <div class="modal-panel">
+          <div class="modal-head">
+            <h2 id="helpModalTitle" class="modal-title">Jak przenieść listę?</h2>
+            <button id="closeHelpBtn" class="btn btn-ghost" style="padding:5px 11px;" type="button">Zamknij</button>
+          </div>
+          <p style="font-size:12.5px; color:#c8c3dc; line-height:1.5;">
+            1. Wczytaj plik XML (np. z <strong>ShindenToAnilist</strong>) lub pobierz publiczny profil AniList.<br />
+            2. Zacznij od zakładki <strong>Ręczna interwencja</strong>: wybierz wpis po lewej, wpisz tytuł lub ID po prawej i kliknij pasujący wynik z AniList (lub zignoruj ikoną <strong>⊘</strong>).<br />
+            3. Zapisz czysty eksport przyciskiem <strong>Eksport</strong> i wgraj go na AniList, MyAnimeList albo ShareSpotApp.
+          </p>
+          <div class="help-sec">
+            <h4>Oznaczenia wpisów</h4>
+            <div class="help-grid">
+              <div class="help-chip"><strong>Automatyczne</strong>Aplikacja dopasowała anime automatycznie po ID</div>
+              <div class="help-chip" style="border-color:rgba(240,168,194,0.35);"><strong>Do sprawdzenia</strong>Brak pewnego dopasowania — wybierz wynik ręcznie</div>
+              <div class="help-chip" style="border-color:rgba(143,227,233,0.35);"><strong>Ręczne</strong>Wybrane przez Ciebie dopasowanie z wyników</div>
+              <div class="help-chip" style="opacity:0.7;"><strong>Ignorowane</strong>Pominięte przy eksporcie i imporcie</div>
+            </div>
+          </div>
+          <div class="help-sec">
+            <h4>Skróty klawiszowe</h4>
+            <div class="help-grid">
+              <div class="help-chip"><span class="kbd">/</span><span class="kbd">Ctrl+F</span> Szukaj tytułu w AniList</div>
+              <div class="help-chip"><span class="kbd">←</span><span class="kbd">→</span> Przełącz między listą a wynikami</div>
+              <div class="help-chip"><span class="kbd">↑</span><span class="kbd">↓</span> Zmień wpis lub wynik</div>
+              <div class="help-chip"><span class="kbd">Enter</span> Wybierz · <span class="kbd">Ctrl+Enter</span> Wybierz i dalej</div>
+            </div>
+          </div>
+          <div class="help-sec" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,0.08); padding-top:12px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-ghost ext-link-btn" data-url="https://anilist.co/settings/import" style="padding:7px 12px; font-size:12px;" type="button">AniList Import ↗</button>
+              <button class="btn btn-ghost ext-link-btn" data-url="https://myanimelist.net/import.php" style="padding:7px 12px; font-size:12px;" type="button">MyAnimeList Import ↗</button>
+              <button class="btn btn-ghost ext-link-btn" data-url="https://sharespotapp.com/" style="padding:7px 12px; font-size:12px;" type="button">ShareSpotApp ↗</button>
+            </div>
+            <button id="helpOpenLogsBtn" class="btn btn-ghost" style="padding:7px 12px; font-size:12px;" type="button">Folder logów</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFIRM DIALOG MODAL -->
+      <div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="modal-panel compact">
+          <div class="modal-head">
+            <h2 id="confirmModalTitle" class="modal-title">Potwierdź działanie</h2>
+          </div>
+          <p id="confirmModalBody" style="font-size:13px; color:#cbc6df; line-height:1.5;"></p>
+          <div id="confirmModalActions" class="card-actions" style="justify-content:flex-end; margin-top:18px;"></div>
+        </div>
+      </div>
+
+      <!-- TOASTS (1:1 v1_toast_15_5.png) -->
+      <div id="toastStack" class="toast-stack"></div>
+    </section>
+  </main>
+</div>
+
+<script src="error-screen.js"></script>
+<script src="tauri-bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

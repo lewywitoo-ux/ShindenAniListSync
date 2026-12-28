@@ -1,25 +1,19 @@
 app-id: pl.lewywitoo.shindenanilistsync
 runtime: org.gnome.Platform
-runtime-version: '51'
+runtime-version: '48'
 sdk: org.gnome.Sdk
 command: shinden-anilist-sync
-branch: stable
 finish-args:
   - --share=ipc
   - --share=network
   - --socket=wayland
   - --socket=fallback-x11
   - --device=dri
-  - --filesystem=home:rw
+  - --filesystem=home
 modules:
   - name: shinden-anilist-sync
     buildsystem: simple
     build-commands:
-      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}/wheels" --prefix=/app --no-build-isolation --no-deps pywebview bottle proxy_tools typing_extensions
-      - install -Dm644 ShindenAniListSync.py /app/share/shinden-anilist-sync/ShindenAniListSync.py
-      - install -Dm644 ui_head.py /app/share/shinden-anilist-sync/ui_head.py
-      - install -Dm644 ui_script.py /app/share/shinden-anilist-sync/ui_script.py
-      - install -Dm644 app_icon.png /app/share/shinden-anilist-sync/app_icon.png
       - install -Dm755 shinden-anilist-sync /app/bin/shinden-anilist-sync
       - install -Dm644 app_icon.png /app/share/icons/hicolor/256x256/apps/pl.lewywitoo.shindenanilistsync.png
       - install -Dm644 pl.lewywitoo.shindenanilistsync.desktop /app/share/applications/pl.lewywitoo.shindenanilistsync.desktop

@@ -1,12 +1,12 @@
-﻿#ifndef MyAppVersion
-  #define MyAppVersion "2.0.0"
+#ifndef MyAppVersion
+  #define MyAppVersion "3.0.0"
 #endif
 
 [Setup]
 AppId={{8D6B9E3A-6A52-4E21-9A2F-4B9E27B01C77}
 AppName=ShindenAniListSync
 AppVersion={#MyAppVersion}
-AppPublisher=lewywitoo-ux
+AppPublisher=lewywitoo
 AppPublisherURL=https://github.com/lewywitoo-ux/ShindenAniListSync
 AppSupportURL=https://github.com/lewywitoo-ux/ShindenAniListSync/issues
 AppUpdatesURL=https://github.com/lewywitoo-ux/ShindenAniListSync/releases

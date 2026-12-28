@@ -1,0 +1,410 @@
+/* ===== ANIMATED ERROR SCREEN OVERLAY (ShindenAniListSync v3.0.0) ===== */
+.error-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(70% 65% at 50% 45%, rgba(62, 18, 38, 0.56) 0%, rgba(11, 10, 18, 0.80) 70%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.error-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.error-overlay.tone-network {
+  background: radial-gradient(70% 65% at 50% 45%, rgba(22, 46, 66, 0.58) 0%, rgba(11, 10, 18, 0.80) 70%);
+}
+.error-overlay.tone-auth {
+  background: radial-gradient(70% 65% at 50% 45%, rgba(66, 20, 48, 0.58) 0%, rgba(11, 10, 18, 0.80) 70%);
+}
+
+.error-overlay-shards {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.error-shard {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 14px solid rgba(240, 118, 160, 0.28);
+}
+.error-overlay.tone-network .error-shard {
+  border-bottom-color: rgba(125, 211, 252, 0.28);
+}
+.error-overlay.open .error-shard {
+  animation: errShardFloat 3.6s ease-in-out infinite;
+}
+.error-shard.s1 { left: 16%; top: 24%; animation-delay: 0s; transform: scale(1.1); }
+.error-shard.s2 { right: 18%; top: 22%; animation-delay: 0.7s; transform: scale(0.9); }
+.error-shard.s3 { left: 22%; bottom: 20%; animation-delay: 1.3s; transform: scale(1.3); }
+.error-shard.s4 { right: 20%; bottom: 24%; animation-delay: 1.9s; transform: scale(0.8); }
+.error-shard.s5 { left: 50%; top: 10%; animation-delay: 0.4s; transform: scale(0.75); }
+@keyframes errShardFloat {
+  0%, 100% { opacity: 0.16; transform: translateY(0px) rotate(0deg); }
+  50% { opacity: 0.55; transform: translateY(-14px) rotate(24deg); }
+}
+
+.error-card {
+  --err-accent: #f07da6;
+  --err-accent-rgb: 240, 125, 166;
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 16px;
+  padding: 28px 30px 24px;
+  background: linear-gradient(155deg, rgba(35, 21, 34, 0.94) 0%, rgba(19, 15, 27, 0.97) 100%);
+  border: 1px solid rgba(var(--err-accent-rgb), 0.42);
+  box-shadow:
+    0 32px 84px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(var(--err-accent-rgb), 0.12),
+    0 0 56px rgba(var(--err-accent-rgb), 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  text-align: center;
+  transform: translateY(20px) scale(0.94);
+  opacity: 0;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+  overflow: hidden;
+}
+.error-overlay.tone-network .error-card {
+  --err-accent: #7dd3fc;
+  --err-accent-rgb: 125, 211, 252;
+  background: linear-gradient(155deg, rgba(20, 30, 44, 0.94) 0%, rgba(14, 18, 29, 0.97) 100%);
+}
+.error-overlay.tone-warn .error-card {
+  --err-accent: #f4cf7a;
+  --err-accent-rgb: 244, 207, 122;
+  background: linear-gradient(155deg, rgba(36, 30, 22, 0.94) 0%, rgba(20, 17, 24, 0.97) 100%);
+}
+.error-overlay.open .error-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: errCardShake 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 90ms both;
+}
+@keyframes errCardShake {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  16% { transform: translate3d(-7px, 0, 0) scale(1); }
+  34% { transform: translate3d(6px, 0, 0) scale(1); }
+  52% { transform: translate3d(-4px, 0, 0) scale(1); }
+  72% { transform: translate3d(2px, 0, 0) scale(1); }
+}
+
+.error-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--err-accent), transparent);
+  opacity: 0.9;
+}
+.error-overlay.open .error-card::after {
+  content: "";
+  position: absolute;
+  left: -40%;
+  top: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(var(--err-accent-rgb), 0.06) 50%, transparent 100%);
+  pointer-events: none;
+  animation: errScanSweep 2.8s ease-in-out infinite;
+}
+@keyframes errScanSweep {
+  0% { transform: translateX(0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(420%); opacity: 0; }
+}
+
+.error-close-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.04);
+  color: #b7b1ca;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  z-index: 2;
+}
+.error-close-x:hover {
+  background: rgba(var(--err-accent-rgb), 0.16);
+  border-color: rgba(var(--err-accent-rgb), 0.45);
+  color: #fff;
+}
+
+.error-visual {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 2px auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.error-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--err-accent-rgb), 0.48);
+  opacity: 0;
+}
+.error-overlay.open .error-ring.r1 {
+  animation: errPulseRing 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.error-overlay.open .error-ring.r2 {
+  animation: errPulseRing 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.7s infinite;
+}
+@keyframes errPulseRing {
+  0% { transform: scale(0.76); opacity: 0.75; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+.error-icon-wrap {
+  position: relative;
+  z-index: 2;
+  width: 82px;
+  height: 82px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 30% 25%, rgba(var(--err-accent-rgb), 0.28), rgba(var(--err-accent-rgb), 0.08));
+  border: 1.5px solid rgba(var(--err-accent-rgb), 0.56);
+  box-shadow: 0 0 28px rgba(var(--err-accent-rgb), 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--err-accent);
+}
+.error-overlay.open .error-icon-wrap {
+  animation: errIconPop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes errIconPop {
+  0% { transform: scale(0.45) rotate(-10deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.error-icon-svg {
+  width: 48px;
+  height: 48px;
+  overflow: visible;
+}
+.error-overlay.open .err-draw {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: errStrokeDraw 680ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+}
+@keyframes errStrokeDraw {
+  to { stroke-dashoffset: 0; }
+}
+.error-overlay.open .err-blink {
+  animation: errBlink 1.8s ease-in-out infinite;
+}
+@keyframes errBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.92); }
+}
+
+.error-ext-tag {
+  position: absolute;
+  right: -6px;
+  bottom: 8px;
+  z-index: 3;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #1b1220;
+  border: 1px solid rgba(var(--err-accent-rgb), 0.72);
+  color: var(--err-accent);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+.error-overlay.open .error-ext-tag {
+  animation: errTagGlitch 2.6s ease-in-out 500ms infinite;
+}
+@keyframes errTagGlitch {
+  0%, 92%, 100% { transform: translate(0, 0); }
+  94% { transform: translate(-2px, 1px); }
+  96% { transform: translate(2px, -1px); }
+  98% { transform: translate(-1px, 0); }
+}
+
+.error-meta-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.error-cat-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(var(--err-accent-rgb), 0.14);
+  border: 1px solid rgba(var(--err-accent-rgb), 0.36);
+  color: var(--err-accent);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+.error-code-badge {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #aba4c2;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.error-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.35px;
+  color: #f8f5fc;
+  line-height: 1.24;
+}
+.error-message {
+  margin: 10px auto 0;
+  max-width: 470px;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: #d6cfe6;
+}
+
+.error-file-chip {
+  margin: 12px auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 94%;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(var(--err-accent-rgb), 0.09);
+  border: 1px dashed rgba(var(--err-accent-rgb), 0.42);
+  color: #f4d9e4;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.error-file-chip svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--err-accent); }
+
+.error-hint-box {
+  margin-top: 16px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  text-align: left;
+  background: rgba(143, 227, 233, 0.07);
+  border: 1px solid rgba(143, 227, 233, 0.24);
+  font-size: 12.2px;
+  line-height: 1.48;
+  color: #cbe8ee;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.error-hint-box svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #8fe3e9;
+}
+
+.error-details-wrap {
+  margin-top: 12px;
+  text-align: left;
+}
+.error-details-toggle {
+  background: none;
+  border: none;
+  color: #9e97b5;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+}
+.error-details-toggle:hover { color: #e2dcf3; }
+.error-details-body {
+  margin-top: 7px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(8, 7, 13, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11.2px;
+  line-height: 1.45;
+  color: #c7bfd9;
+  max-height: 112px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+.error-details-actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.error-actions {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.error-primary-btn {
+  background: var(--err-accent) !important;
+  color: #191018 !important;
+  box-shadow: 0 0 18px rgba(var(--err-accent-rgb), 0.34) !important;
+}
+.error-primary-btn:hover {
+  box-shadow: 0 0 26px rgba(var(--err-accent-rgb), 0.65) !important;
+  filter: brightness(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-overlay.open .error-card,
+  .error-overlay.open .error-card::after,
+  .error-overlay.open .error-ring,
+  .error-overlay.open .error-icon-wrap,
+  .error-overlay.open .err-draw,
+  .error-overlay.open .err-blink,
+  .error-overlay.open .error-ext-tag,
+  .error-overlay.open .error-shard {
+    animation: none !important;
+  }
+  .error-overlay.open .err-draw {
+    stroke-dashoffset: 0;
+  }
+}

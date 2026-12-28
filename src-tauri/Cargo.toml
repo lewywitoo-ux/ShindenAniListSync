@@ -1,0 +1,39 @@
+[package]
+name = "shinden-anilist-sync"
+version = "3.0.0"
+description = "Niezależna aplikacja towarzysząca ShindenToAnilist zbudowana w Rust (Tauri v2) do importu XML, dopasowywania tytułów i eksportu list anime"
+authors = ["lewywitoo"]
+license = "MPL-2.0"
+edition = "2021"
+
+[lib]
+name = "shinden_anilist_sync_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+roxmltree = "0.20"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["sync", "time", "rt"] }
+arboard = "3"
+open = "5"
+chrono = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"
+opt-level = "s"
