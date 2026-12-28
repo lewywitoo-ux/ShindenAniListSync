@@ -163,8 +163,8 @@ pub fn parse_xml_bytes(bytes: &[u8], display_name: &str) -> Result<(Vec<AnimeIte
     parse_xml_str(&decoded, display_name)
 }
 
-pub fn parse_xml_str(xml_text: &str, display_name: &str) -> Result<(Vec<AnimeItem>, String), AppError> {
-    let doc = Document::parse(xml_text).map_err(|err| {
+pub fn parse_xml_str(xml_content: &str, display_name: &str) -> Result<(Vec<AnimeItem>, String), AppError> {
+    let doc = Document::parse(xml_content).map_err(|err| {
         let pos = err.pos();
         AppError::xml_syntax(
             display_name,
