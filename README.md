@@ -10,7 +10,7 @@
 
 ShindenAniListSync **v3.0.0** został przepisany na język **Rust (Tauri v2)** przy zachowaniu dokładnie tego samego menu, układu, kolorów i funkcji co wersja Python (`v2.0.0`), a dodatkowo wprowadza **animowany ekran błędów** dla nieprawidłowego formatu pliku, uszkodzonego XML, pustej listy, za dużego pliku, błędów kodowania, autoryzacji i połączenia.
 
-Poprzednie wydanie Python (`v2.0.0`) pozostaje dostępne bez zmian w zakładce [Wydania (Releases)](https://github.com/lewywitoo-ux/ShindenAniListSync/releases/tag/v2.0.0).
+Poprzednie wydanie Python (`v2.0.0`) pozostaje dostępne bez zmian w gałęzi [`main`](https://github.com/lewywitoo-ux/ShindenAniListSync/tree/main) oraz w zakładce [Wydania (Releases)](https://github.com/lewywitoo-ux/ShindenAniListSync/releases/tag/v2.0.0).
 
 ## Pobieranie
 
